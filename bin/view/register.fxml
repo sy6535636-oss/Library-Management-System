@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    register.fxml
+    User registration screen
+    Controller: controller.RegisterController
+-->
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.RegisterController"
+      alignment="CENTER"
+      spacing="14"
+      style="-fx-background-color: #1a1a2e; -fx-padding: 40;">
+
+    <Label text="📚 Create Account"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+    <Label text="Fill in the details below to register"
+           style="-fx-font-size: 13px; -fx-text-fill: #888;"/>
+
+    <VBox spacing="10" maxWidth="360" alignment="CENTER_LEFT">
+
+        <Label text="Full Name" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <TextField fx:id="nameField" promptText="Your full name" maxWidth="360"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white;
+                          -fx-border-color: #0f3460; -fx-border-radius: 6;
+                          -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+        <Label text="Email Address" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <TextField fx:id="emailField" promptText="email@example.com" maxWidth="360"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white;
+                          -fx-border-color: #0f3460; -fx-border-radius: 6;
+                          -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+        <Label text="Password (min 6 chars)" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <PasswordField fx:id="passwordField" promptText="Create a password" maxWidth="360"
+                       style="-fx-background-color: #16213e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 6;
+                              -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+        <Label text="Confirm Password" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password" maxWidth="360"
+                       style="-fx-background-color: #16213e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 6;
+                              -fx-background-radius: 6; -fx-padding: 10 12; -fx-font-size: 13px;"/>
+
+        <Label text="Account Role" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <ComboBox fx:id="roleCombo" maxWidth="360"
+                  style="-fx-background-color: #16213e; -fx-border-color: #0f3460;
+                         -fx-border-radius: 6; -fx-background-radius: 6;"/>
+
+        <Label fx:id="messageLabel" text="" wrapText="true" maxWidth="360"/>
+
+        <Button fx:id="registerBtn" text="CREATE ACCOUNT"
+                onAction="#handleRegister"
+                maxWidth="360" prefHeight="42"
+                style="-fx-background-color: #e94560; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-font-size: 14px;
+                       -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+        <Button text="← Back to Login"
+                onAction="#handleBackToLogin"
+                maxWidth="360" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #888;
+                       -fx-border-color: #333; -fx-border-radius: 6; -fx-background-radius: 6;
+                       -fx-cursor: hand; -fx-font-size: 13px;"/>
+    </VBox>
+</VBox>

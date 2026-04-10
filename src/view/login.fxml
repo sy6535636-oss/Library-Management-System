@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController"
+      alignment="CENTER"
+      spacing="18"
+      style="-fx-background-color: #1a1a2e; -fx-padding: 45;">
+
+ 
+    <Label text="📚 Library Management System"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+    <Label text="Sign in to your account"
+           style="-fx-font-size: 13px; -fx-text-fill: #888;"/>
+
+    
+    <VBox spacing="10" maxWidth="360" alignment="CENTER_LEFT">
+
+        <Label text="Email Address" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <TextField fx:id="emailField"
+                   promptText="Enter the Email"
+                   maxWidth="360"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white;
+                          -fx-border-color: #0f3460; -fx-border-radius: 6;
+                          -fx-background-radius: 6; -fx-padding: 10 12;
+                          -fx-font-size: 13px; -fx-prompt-text-fill: #555;"/>
+
+        <Label text="Password" style="-fx-text-fill: #ccc; -fx-font-size: 13px;"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="Enter the password"
+                       maxWidth="360"
+                       style="-fx-background-color: #16213e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 6;
+                              -fx-background-radius: 6; -fx-padding: 10 12;
+                              -fx-font-size: 13px;"/>
+
+        
+        <Label fx:id="messageLabel" text="" wrapText="true" maxWidth="360"/>
+
+        
+        <Button text="LOGIN"
+                onAction="#handleLogin"
+                maxWidth="360"
+                prefHeight="42"
+                style="-fx-background-color: #e94560; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-font-size: 14px;
+                       -fx-border-radius: 6; -fx-background-radius: 6;
+                       -fx-cursor: hand;"/>
+
+        <HBox alignment="CENTER" spacing="5">
+            <Label text="No account yet?" style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+            <Button text="Register here"
+                    onAction="#handleGoToRegister"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e94560;
+                           -fx-font-weight: bold; -fx-cursor: hand;
+                           -fx-border-color: transparent; -fx-padding: 0;
+                           -fx-font-size: 12px;"/>
+        </HBox>
+
+        <Label text=""
+               style="-fx-text-fill: #444; -fx-font-size: 11px; -fx-font-style: italic;"
+               wrapText="true" maxWidth="360"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    books.fxml
+    Book Management screen — Add / Update / Delete / Search books
+    Controller: controller.BookController
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BookController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ══ HEADER ════════════════════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #16213e; -fx-padding: 14 24;">
+            <Label text="📚  Book Management"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+        </HBox>
+    </top>
+
+    <!-- ══ LEFT PANEL — Form ═════════════════════════════════════════════ -->
+    <left>
+        <VBox spacing="12" minWidth="270"
+              style="-fx-background-color: #16213e; -fx-padding: 22 18;">
+
+            <Label text="Book Details"
+                   style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-background-color: #0f3460;"/>
+
+            <Label text="Title  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+            <TextField fx:id="titleField" promptText="Book title"
+                       style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 5;
+                              -fx-background-radius: 5; -fx-padding: 8 10; -fx-font-size: 13px;"/>
+
+            <Label text="Author  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+            <TextField fx:id="authorField" promptText="Author name"
+                       style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 5;
+                              -fx-background-radius: 5; -fx-padding: 8 10; -fx-font-size: 13px;"/>
+
+            <Label text="ISBN  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+            <TextField fx:id="isbnField" promptText="e.g. 978-0132350884"
+                       style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 5;
+                              -fx-background-radius: 5; -fx-padding: 8 10; -fx-font-size: 13px;"/>
+
+            <Label text="Quantity  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+            <TextField fx:id="quantityField" promptText="Number of copies"
+                       style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 5;
+                              -fx-background-radius: 5; -fx-padding: 8 10; -fx-font-size: 13px;"/>
+
+            <Label fx:id="messageLabel" text="" wrapText="true" maxWidth="240"
+                   style="-fx-font-size: 12px;"/>
+
+            <Separator style="-fx-background-color: #0f3460;"/>
+
+            <!-- Action Buttons -->
+            <Button text="➕  Add Book" onAction="#handleAdd"
+                    maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: #4caf50; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+            <Button text="✏️  Update Book" onAction="#handleUpdate"
+                    maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+            <Button text="🗑️  Delete Book" onAction="#handleDelete"
+                    maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: #f44336; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+            <Button text="🔄  Clear Fields" onAction="#handleClear"
+                    maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: #546e7a; -fx-text-fill: white;
+                           -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+            <Label text="Tip: Click a row to select it."
+                   style="-fx-text-fill: #444; -fx-font-size: 11px; -fx-font-style: italic;"
+                   wrapText="true" maxWidth="240"/>
+        </VBox>
+    </left>
+
+    <!-- ══ CENTER — Table ════════════════════════════════════════════════ -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 20;">
+
+            <!-- Search Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="🔍  Search:" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+                <TextField fx:id="searchField"
+                           promptText="Search by title, author, or ISBN..."
+                           prefWidth="320"
+                           style="-fx-background-color: #16213e; -fx-text-fill: white;
+                                  -fx-border-color: #e94560; -fx-border-radius: 6;
+                                  -fx-background-radius: 6; -fx-padding: 8 12; -fx-font-size: 13px;"/>
+            </HBox>
+
+            <!-- Books Table -->
+            <TableView fx:id="bookTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #16213e; -fx-border-color: #0f3460;
+                              -fx-border-width: 1; -fx-text-fill: white;">
+                <columns>
+                    <TableColumn fx:id="idCol"        text="ID"        prefWidth="50"/>
+                    <TableColumn fx:id="titleCol"     text="Title"     prefWidth="210"/>
+                    <TableColumn fx:id="authorCol"    text="Author"    prefWidth="160"/>
+                    <TableColumn fx:id="isbnCol"      text="ISBN"      prefWidth="145"/>
+                    <TableColumn fx:id="quantityCol"  text="Total Qty" prefWidth="85"/>
+                    <TableColumn fx:id="availableCol" text="Available" prefWidth="85"/>
+                </columns>
+                <placeholder>
+                    <Label text="No books found. Add your first book using the form."
+                           style="-fx-text-fill: #555;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

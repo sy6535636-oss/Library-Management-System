@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController"
+            style="-fx-background-color: #1a1a2e;">
+
+    
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #16213e; -fx-padding: 14 24;">
+            <Label text="📚 Library Management System"
+                   style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+            
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userRoleLabel" text="Role: ADMIN"
+                   style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+            <Button text="  Logout  " onAction="#handleLogout"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-cursor: hand;
+                           -fx-border-radius: 5; -fx-background-radius: 5;
+                           -fx-padding: 6 16;"/>
+        </HBox>
+    </top>
+
+    
+    <center>
+        <VBox spacing="28" alignment="TOP_CENTER"
+              style="-fx-padding: 35 40;">
+
+            <!-- Welcome Message -->
+            <Label fx:id="welcomeLabel" text="Welcome!"
+                   style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+           
+            <VBox spacing="14" alignment="CENTER">
+                <Label text="📊  Dashboard Statistics"
+                       style="-fx-font-size: 15px; -fx-text-fill: #888; -fx-font-weight: bold;"/>
+
+                <HBox spacing="18" alignment="CENTER">
+
+                    <!-- Total Books Card -->
+                    <VBox alignment="CENTER" spacing="6" minWidth="175"
+                          style="-fx-background-color: #16213e; -fx-padding: 22;
+                                 -fx-background-radius: 12; -fx-border-color: #0f3460;
+                                 -fx-border-width: 2; -fx-border-radius: 12;">
+                        <Label text="📚" style="-fx-font-size: 28px;"/>
+                        <Label text="Total Books"
+                               style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+                        <Label fx:id="totalBooksLabel" text="0"
+                               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #4fc3f7;"/>
+                    </VBox>
+
+                    <!-- Issued Books Card -->
+                    <VBox alignment="CENTER" spacing="6" minWidth="175"
+                          style="-fx-background-color: #16213e; -fx-padding: 22;
+                                 -fx-background-radius: 12; -fx-border-color: #0f3460;
+                                 -fx-border-width: 2; -fx-border-radius: 12;">
+                        <Label text="📤" style="-fx-font-size: 28px;"/>
+                        <Label text="Currently Issued"
+                               style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+                        <Label fx:id="issuedBooksLabel" text="0"
+                               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #ff7043;"/>
+                    </VBox>
+
+                   
+                    <VBox alignment="CENTER" spacing="6" minWidth="175"
+                          style="-fx-background-color: #16213e; -fx-padding: 22;
+                                 -fx-background-radius: 12; -fx-border-color: #0f3460;
+                                 -fx-border-width: 2; -fx-border-radius: 12;">
+                        <Label text="📥" style="-fx-font-size: 28px;"/>
+                        <Label text="Returned Books"
+                               style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+                        <Label fx:id="returnedBooksLabel" text="0"
+                               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #66bb6a;"/>
+                    </VBox>
+
+                   
+                    <VBox alignment="CENTER" spacing="6" minWidth="175"
+                          style="-fx-background-color: #16213e; -fx-padding: 22;
+                                 -fx-background-radius: 12; -fx-border-color: #0f3460;
+                                 -fx-border-width: 2; -fx-border-radius: 12;">
+                        <Label text="💰" style="-fx-font-size: 28px;"/>
+                        <Label text="Pending Fines"
+                               style="-fx-text-fill: #888; -fx-font-size: 12px;"/>
+                        <Label fx:id="pendingFinesLabel" text="Rs. 0.00"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ffd54f;"/>
+                    </VBox>
+
+                </HBox>
+            </VBox>
+
+            
+            <VBox spacing="12" alignment="CENTER">
+                <Label text="⚡  Quick Actions"
+                       style="-fx-font-size: 15px; -fx-text-fill: #888; -fx-font-weight: bold;"/>
+                <HBox spacing="18" alignment="CENTER">
+					<Button fx:id="manageBooksBtn" text="📚   Manage Books"
+        onAction="#openBookManagement"
+        prefWidth="210" prefHeight="52"
+        style="-fx-background-color: #0f3460; -fx-text-fill: white;
+               -fx-font-size: 14px; -fx-font-weight: bold;
+               -fx-background-radius: 10; -fx-border-radius: 10;
+               -fx-cursor: hand;"/>
+
+<Button fx:id="browseBooksBtn" text="🔍   Browse Books"
+        onAction="#openBrowseBooks"
+        prefWidth="210" prefHeight="52"
+        style="-fx-background-color: #0f3460; -fx-text-fill: white;
+               -fx-font-size: 14px; -fx-font-weight: bold;
+               -fx-background-radius: 10; -fx-border-radius: 10;
+               -fx-cursor: hand;"/>
+
+                    <Button text="🔄   Issue / Return"
+                            onAction="#openTransactions"
+                            prefWidth="210" prefHeight="52"
+                            style="-fx-background-color: #e94560; -fx-text-fill: white;
+                                   -fx-font-size: 14px; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-border-radius: 10;
+                                   -fx-cursor: hand;"/>
+
+                    <Button text="🔃   Refresh Stats"
+                            onAction="#handleRefresh"
+                            prefWidth="160" prefHeight="52"
+                            style="-fx-background-color: #1e3a5f; -fx-text-fill: #aaa;
+                                   -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-border-radius: 10;
+                                   -fx-border-color: #333; -fx-border-width: 1;
+                                   -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #16213e; -fx-padding: 10;">
+            <Label text="Library Management System  |  University of Bedfordshire  |  CIS096-1"
+                   style="-fx-text-fill: #444; -fx-font-size: 11px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

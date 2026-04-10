@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BrowseController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ══ HEADER ════════════════════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #16213e; -fx-padding: 14 24;">
+            <Label text="📚  Browse Available Books"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+        </HBox>
+    </top>
+
+    <!-- ══ CENTER ════════════════════════════════════════════════════════ -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 20;">
+
+            <!-- Search Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="🔍 Search by title or author..."
+                           prefWidth="350"
+                           style="-fx-background-color: #16213e; -fx-text-fill: white;
+                                  -fx-border-color: #0f3460; -fx-border-radius: 5;
+                                  -fx-background-radius: 5; -fx-padding: 8 10;"/>
+                <Button text="Search" onAction="#handleSearch"
+                        style="-fx-background-color: #0f3460; -fx-text-fill: white;
+                               -fx-cursor: hand; -fx-border-radius: 5;
+                               -fx-background-radius: 5; -fx-padding: 8 16;"/>
+            </HBox>
+
+            <!-- Books Table -->
+            <TableView fx:id="bookTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #16213e; -fx-border-color: #0f3460;">
+                <columns>
+                    <TableColumn fx:id="idCol"        text="ID"        prefWidth="50"/>
+                    <TableColumn fx:id="titleCol"     text="Title"     prefWidth="250"/>
+                    <TableColumn fx:id="authorCol"    text="Author"    prefWidth="180"/>
+                    <TableColumn fx:id="isbnCol"      text="ISBN"      prefWidth="140"/>
+                    <TableColumn fx:id="availableCol" text="Available" prefWidth="90"/>
+                </columns>
+                <placeholder>
+                    <Label text="No books available." style="-fx-text-fill: #555;"/>
+                </placeholder>
+            </TableView>
+
+            <!-- Message + Button -->
+            <Label fx:id="messageLabel" text="" wrapText="true"
+                   style="-fx-font-size: 12px;"/>
+
+            <Button text="📩  Request Selected Book" onAction="#handleRequestBook"
+                    prefHeight="40" prefWidth="250"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

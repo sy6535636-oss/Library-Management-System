@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    transactions.fxml
+    Issue and Return management screen
+    Controller: controller.TransactionController
+    Fine Rate: Rs. 5.00 per overdue day
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.TransactionController"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ══ HEADER ════════════════════════════════════════════════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #16213e; -fx-padding: 14 24;">
+            <Label text="🔄  Issue and Return Management"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+        </HBox>
+    </top>
+
+    <!-- ══ LEFT PANEL ════════════════════════════════════════════════════ -->
+    <left>
+        <VBox spacing="12" minWidth="290"
+              style="-fx-background-color: #16213e; -fx-padding: 22 18;">
+
+        
+            <!-- ── Issue Section ─────────────────────────────────────── -->
+            
+<VBox fx:id="issueSectionBox" spacing="12">
+    <Label text="📤  Issue a Book"
+           style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <Separator style="-fx-background-color: #e94560;"/>
+
+    <Label text="User ID  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+    <TextField fx:id="userIdField" promptText="Enter user's ID"
+               style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                      -fx-border-color: #0f3460; -fx-border-radius: 5;
+                      -fx-background-radius: 5; -fx-padding: 8 10;"/>
+
+    <Label text="Book ID  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+    <TextField fx:id="bookIdField" promptText="Enter book's ID"
+               style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                      -fx-border-color: #0f3460; -fx-border-radius: 5;
+                      -fx-background-radius: 5; -fx-padding: 8 10;"/>
+
+    <Label text="Due Date  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+    <DatePicker fx:id="dueDatePicker" maxWidth="Infinity"
+                style="-fx-background-color: #1a1a2e;"/>
+
+    <Label fx:id="issueMessageLabel" text="" wrapText="true"
+           maxWidth="260" style="-fx-font-size: 12px;"/>
+
+    <Button text="📤  Issue Book" onAction="#handleIssueBook"
+            maxWidth="Infinity" prefHeight="40"
+            style="-fx-background-color: #e94560; -fx-text-fill: white;
+                   -fx-font-weight: bold; -fx-font-size: 13px;
+                   -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+</VBox>
+
+<Separator style="-fx-background-color: #333;"/>
+
+            <!-- ── Return Section ────────────────────────────────────── -->
+            <Label text="📥  Return a Book"
+                   style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-background-color: #4caf50;"/>
+
+            <Label text="Click any ISSUED row in the table to auto-fill the ID below."
+                   style="-fx-text-fill: #555; -fx-font-size: 11px;" wrapText="true" maxWidth="260"/>
+
+            <Label text="Transaction ID  *" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+            <TextField fx:id="transactionIdField" promptText="Transaction ID"
+                       style="-fx-background-color: #1a1a2e; -fx-text-fill: white;
+                              -fx-border-color: #0f3460; -fx-border-radius: 5;
+                              -fx-background-radius: 5; -fx-padding: 8 10;"/>
+
+            <Label fx:id="finePreviewLabel" text="" wrapText="true"
+                   maxWidth="260" style="-fx-font-size: 12px;"/>
+
+            <Label fx:id="returnMessageLabel" text="" wrapText="true"
+                   maxWidth="260" style="-fx-font-size: 12px;"/>
+
+            <Button text="📥  Return Book" onAction="#handleReturnBook"
+                    maxWidth="Infinity" prefHeight="40"
+                    style="-fx-background-color: #4caf50; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-font-size: 13px;
+                           -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+
+        </VBox>
+    </left>
+
+    <!-- ══ CENTER — Transactions Table ═══════════════════════════════════ -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 20;">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="📋  All Transactions"
+                       style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="🔃 Refresh" onAction="#handleRefresh"
+                        style="-fx-background-color: #0f3460; -fx-text-fill: white;
+                               -fx-cursor: hand; -fx-border-radius: 5; -fx-background-radius: 5;
+                               -fx-padding: 5 14;"/>
+                <Label text="Fine rate: Rs. 5.00 / overdue day"
+                       style="-fx-text-fill: #555; -fx-font-size: 11px;"/>
+            </HBox>
+
+            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #16213e; -fx-border-color: #0f3460;
+                              -fx-border-width: 1;">
+                <columns>
+                    <TableColumn fx:id="idCol"         text="ID"          prefWidth="50"/>
+                    <TableColumn fx:id="userCol"       text="Member"      prefWidth="120"/>
+                    <TableColumn fx:id="bookCol"       text="Book"        prefWidth="175"/>
+                    <TableColumn fx:id="issueDateCol"  text="Issue Date"  prefWidth="100"/>
+                    <TableColumn fx:id="dueDateCol"    text="Due Date"    prefWidth="100"/>
+                    <TableColumn fx:id="returnDateCol" text="Return Date" prefWidth="100"/>
+                    <TableColumn fx:id="fineCol"       text="Fine (Rs.)"  prefWidth="90"/>
+                    <TableColumn fx:id="statusCol"     text="Status"      prefWidth="80"/>
+                </columns>
+                <placeholder>
+                    <Label text="No transactions yet. Issue a book to get started."
+                           style="-fx-text-fill: #555;"/>
+                </placeholder>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>
